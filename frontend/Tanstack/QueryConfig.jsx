@@ -14,13 +14,15 @@ const QueryConfig = () => {
   const [isShowForm, setIsShowForm] = useState(false);
   const queryClient = useQueryClient();
 
-  const { data, isLoading, error } = useQuery({
+  const { data, isLoading } = useQuery({
+    queryKey: ["products"],
     queryFn: async () => {
-      const respone = await fetch("/api/products");
-      return respone.json();
+      const response = await fetch("/api/products/", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Product is not getting!");
+      }
+      return response.json();
     },
-
-    queryKey: ["products", ""],
   });
 
   const { mutateAsync } = useMutation({
@@ -47,7 +49,7 @@ const QueryConfig = () => {
           console.log(result.data);
         }
       } catch (error) {
-        console.log("error occured!");
+        console.log("Product is not added!");
       }
     },
 
@@ -104,8 +106,8 @@ const QueryConfig = () => {
     },
 
     onError: (error) => {
-        console.log('Update failed!', error)
-    }
+      console.log("Update failed!", error);
+    },
   });
 
   function handleChange(e) {
@@ -162,7 +164,9 @@ const QueryConfig = () => {
             <button onClick={() => deleteProduct(product.id)}>
               Delete {product.name}
             </button>
-            <button onClick={() => handleUpdate(product)}>update {product.name}</button>
+            <button onClick={() => handleUpdate(product)}>
+              update {product.name}
+            </button>
             {selectedProductID === product.id && isShowForm && (
               <form
                 onSubmit={(e) => {

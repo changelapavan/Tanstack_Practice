@@ -97,6 +97,27 @@ const  PRODUCTS = [{
         rating: 4.9,
         stock: 8,
         description: "Mechanical keyboard designed for gaming and coding."
+    },
+{
+        id: 11,
+        name: "Mechanical ",
+        category: "Electronics",
+        price: 2799,
+        image: "https://placehold.co/300x300",
+        rating: 4.9,
+        stock: 8,
+        description: "Mechanical keyboard designed for gaming and coding."
+    },
+
+{
+        id: 12,
+        name: " Keyboard",
+        category: "Electronics",
+        price: 2799,
+        image: "https://placehold.co/300x300",
+        rating: 4.9,
+        stock: 8,
+        description: "Mechanical keyboard designed for gaming and coding."
     }];
 
 export default PRODUCTS;
